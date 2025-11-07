@@ -1,0 +1,138 @@
+<!-- Support Button -->
+<button id="support-btn">Support</button>
+
+<!-- Support Form Modal -->
+<div id="support-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Submit Your Support Request</h2>
+    <form id="support-form">
+      <label for="problem">Describe Your Problem:</label>
+      <textarea id="problem" name="problem" rows="4" required></textarea>
+
+      <label for="contact">Your Contact Info (Email/Phone):</label>
+      <input type="text" id="contact" name="contact" placeholder="Enter email or phone" required>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+  </div>
+</div>
+
+<style>
+/* Support Button (no animation) */
+#support-btn {
+  background: linear-gradient(135deg, #ff9800, #f44336); /* Orange to Red gradient */
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  /* removed hover animation and shadow */
+}
+
+/* Modal Styles */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background: #fff;
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-content h2 {
+  text-align: center;
+  color: #333;
+}
+
+.modal-content label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #555;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: none;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #00bcd4, #4caf50);
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+</style>
+
+<script>
+// Get modal and button
+const modal = document.getElementById("support-modal");
+const btn = document.getElementById("support-btn");
+const close = document.querySelector(".close");
+
+// Open modal on button click
+btn.onclick = function() {
+  modal.style.display = "block";
+}
+
+// Close modal on X click
+close.onclick = function() {
+  modal.style.display = "none";
+}
+
+// Close modal on outside click
+window.onclick = function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+}
+
+// Handle form submission
+document.getElementById("support-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  const problem = document.getElementById("problem").value;
+  const contact = document.getElementById("contact").value;
+  
+  if(problem && contact){
+    alert("Thank you! Your support request has been submitted.");
+    modal.style.display = "none";
+    this.reset();
+    // Here you can also send the data to your server using fetch/ajax
+  }
+});
+
+</script>
